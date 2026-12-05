@@ -1,0 +1,242 @@
+/* ==========================================================================
+   خطة تدريب الاستيوارد — ديسمبر 2026
+   صفحة معاينة مستقلة. نفس هوية دليل الاستيوارد: خلفية فولاذية داكنة،
+   أخضر العلامة، خط Cairo، وبطاقات مستديرة.
+   ========================================================================== */
+
+:root {
+  --bg: #0d1117;
+  --bg-soft: #131920;
+  --card: #161b22;
+  --card-2: #1c2330;
+  --line: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --green: #00b894;
+  --green-soft: #4dd6b8;
+  --green-deep: #00453a;
+  --amber: #f39c12;
+  --red: #e17055;
+  --radius: 16px;
+  --font: "Cairo", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.85;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- الهيدر ---------- */
+.site-head {
+  padding: 30px 18px 18px;
+  text-align: center;
+  background:
+    radial-gradient(1200px 220px at 50% -60px, rgba(0, 184, 148, .18), transparent 70%),
+    var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.kicker {
+  display: inline-block;
+  font-size: .78rem;
+  letter-spacing: .04em;
+  color: var(--green-soft);
+  border: 1px solid rgba(0, 184, 148, .35);
+  border-radius: 999px;
+  padding: 3px 12px;
+  margin-bottom: 10px;
+}
+.site-head h1 {
+  font-size: 1.65rem;
+  line-height: 1.45;
+  margin: 0 0 8px;
+  font-weight: 800;
+}
+.site-head .sub {
+  margin: 0 auto;
+  max-width: 620px;
+  color: var(--muted);
+  font-size: .98rem;
+}
+.site-head .note {
+  display: inline-block;
+  margin: 14px auto 0;
+  max-width: 640px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--green);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: .86rem;
+  color: var(--muted);
+  text-align: start;
+}
+
+/* ---------- شريط الأيام ---------- */
+.daybar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(13, 17, 23, .96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+.chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 14px;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  min-width: 42px;
+  padding: 5px 8px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: .95rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.chip small { font-size: .62rem; color: var(--muted); }
+.chip:hover { border-color: var(--green); }
+.chip.is-today {
+  background: var(--green-deep);
+  border-color: var(--green);
+}
+.chip.is-today small { color: var(--green-soft); }
+
+/* ---------- المحتوى ---------- */
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 14px 30px;
+}
+.count-line {
+  color: var(--muted);
+  font-size: .88rem;
+  margin: 0 0 14px;
+  text-align: center;
+}
+
+.lesson {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 16px 14px;
+  margin-bottom: 16px;
+  scroll-margin-top: 76px;
+}
+.lesson.is-today {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px rgba(0, 184, 148, .25), 0 10px 30px rgba(0, 0, 0, .35);
+}
+
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.day-num {
+  background: var(--green-deep);
+  color: var(--green-soft);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: .8rem;
+  font-weight: 700;
+}
+.day-date { color: var(--muted); font-size: .85rem; }
+.today-tag {
+  background: var(--green);
+  color: #06231c;
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: .74rem;
+  font-weight: 800;
+}
+
+.lesson h2 {
+  font-size: 1.22rem;
+  line-height: 1.5;
+  margin: 2px 0 2px;
+  font-weight: 800;
+}
+.lesson-en {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: .82rem;
+  direction: ltr;
+  text-align: end;
+  letter-spacing: .01em;
+}
+
+.block {
+  border-radius: 12px;
+  padding: 11px 13px;
+  margin-top: 10px;
+  background: var(--card-2);
+  border-inline-start: 4px solid var(--line);
+}
+.block h3 {
+  margin: 0 0 4px;
+  font-size: .84rem;
+  font-weight: 800;
+  color: var(--green-soft);
+}
+.block p { margin: 0; font-size: .96rem; }
+.block ol {
+  margin: 0;
+  padding-inline-start: 20px;
+  font-size: .96rem;
+}
+.block ol li { margin-bottom: 5px; }
+.block ol li:last-child { margin-bottom: 0; }
+
+.block.why { border-inline-start-color: #00b894; }
+.block.how { border-inline-start-color: #00cec9; }
+.block.mistake { border-inline-start-color: var(--amber); }
+.block.mistake h3 { color: #ffb366; }
+.block.safety { border-inline-start-color: var(--red); }
+.block.safety h3 { color: #ff9d85; }
+
+/* ---------- الفوتر ---------- */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 22px 16px 40px;
+  text-align: center;
+  font-size: .88rem;
+  color: var(--muted);
+}
+footer p { margin: 4px 0; }
+footer a { color: var(--green-soft); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer .fine { font-size: .78rem; opacity: .85; }
+
+@media (max-width: 420px) {
+  .site-head h1 { font-size: 1.4rem; }
+  .lesson { padding: 15px 13px 12px; }
+  body { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
