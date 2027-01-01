@@ -190,17 +190,19 @@
     var ico = icon(s.ic, 'tile__ico');
     b.appendChild(ico);
     b.appendChild(h('span', 'tile__lb', s.label));
-    b.addEventListener('click', function (ev) {
+    b.addEventListener('click', function () {
       if (current === s.k) { close(); return; }
       render(s.k);
       window.requestAnimationFrame(function () {
+        /* ننقل الفوكس لعنوان النتيجة قبل ما نحرّك الشاشة، عشان المتصفح
+           ميرجّعش الشاشة تاني للزرار اللي اتلمس */
+        var head = panel.querySelector('h2');
+        if (head) {
+          head.setAttribute('tabindex', '-1');
+          head.focus({ preventScroll: true });
+        }
         var y = panel.getBoundingClientRect().top + window.pageYOffset - 8;
         if (Math.abs(window.pageYOffset - y) > 40) {
-          /* اللمس بيسيب الفوكس على الزرار، والمتصفح بيرجّع الشاشة للزرار —
-             نشيل الفوكس الأول عشان الشاشة تفضل على النتيجة */
-          if (ev.detail > 0 && document.activeElement && document.activeElement.blur) {
-            document.activeElement.blur();
-          }
           window.scrollTo({ top: y, behavior: 'auto' });
         }
       });
