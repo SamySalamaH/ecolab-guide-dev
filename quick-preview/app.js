@@ -193,10 +193,12 @@
     b.addEventListener('click', function () {
       if (current === s.k) { close(); return; }
       render(s.k);
-      var y = panel.getBoundingClientRect().top + window.pageYOffset - 8;
-      if (y < window.pageYOffset || y > window.pageYOffset + window.innerHeight - 120) {
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      }
+      window.requestAnimationFrame(function () {
+        var y = panel.getBoundingClientRect().top + window.pageYOffset - 8;
+        if (y < window.pageYOffset || y > window.pageYOffset + window.innerHeight - 160) {
+          window.scrollTo({ top: y, behavior: 'auto' });
+        }
+      });
     });
     grid.appendChild(b);
   });
