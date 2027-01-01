@@ -195,7 +195,7 @@
       render(s.k);
       window.requestAnimationFrame(function () {
         var y = panel.getBoundingClientRect().top + window.pageYOffset - 8;
-        if (y < window.pageYOffset || y > window.pageYOffset + window.innerHeight - 160) {
+        if (Math.abs(window.pageYOffset - y) > 40) {
           /* اللمس بيسيب الفوكس على الزرار، والمتصفح بيرجّع الشاشة للزرار —
              نشيل الفوكس الأول عشان الشاشة تفضل على النتيجة */
           if (ev.detail > 0 && document.activeElement && document.activeElement.blur) {
