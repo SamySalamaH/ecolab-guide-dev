@@ -190,12 +190,17 @@
     var ico = icon(s.ic, 'tile__ico');
     b.appendChild(ico);
     b.appendChild(h('span', 'tile__lb', s.label));
-    b.addEventListener('click', function () {
+    b.addEventListener('click', function (ev) {
       if (current === s.k) { close(); return; }
       render(s.k);
       window.requestAnimationFrame(function () {
         var y = panel.getBoundingClientRect().top + window.pageYOffset - 8;
         if (y < window.pageYOffset || y > window.pageYOffset + window.innerHeight - 160) {
+          /* اللمس بيسيب الفوكس على الزرار، والمتصفح بيرجّع الشاشة للزرار —
+             نشيل الفوكس الأول عشان الشاشة تفضل على النتيجة */
+          if (ev.detail > 0 && document.activeElement && document.activeElement.blur) {
+            document.activeElement.blur();
+          }
           window.scrollTo({ top: y, behavior: 'auto' });
         }
       });
