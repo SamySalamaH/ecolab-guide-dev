@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0d11" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="شاشة سريعة: اختار المكان أو المشكلة، وشوف المادة وسطر استخدامها والجرعة والتحذير من دليل الاستيوارد.">
+<title>إيه اللي قدامك؟ — دليل الاستيوارد</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <span class="brand__mark" aria-hidden="true">STW</span>
+  <div>
+    <div class="brand__t">دليل الاستيوارد</div>
+    <div class="brand__s">شاشة سريعة</div>
+  </div>
+</header>
+
+<main>
+  <h1>إيه اللي قدامك؟</h1>
+  <p class="lead">اختار المكان أو المشكلة، وهيطلعلك المادة، وسطر استخدامها، والجرعة، والتحذير.</p>
+
+  <div class="grid" id="grid" role="group" aria-label="اختار المكان أو المشكلة"></div>
+
+  <section class="panel" id="panel" hidden aria-live="polite" aria-label="نتيجة الاختيار"></section>
+
+  <section class="next">
+    <h2>بعد ما تعرف المادة</h2>
+    <a class="btn" href="../index.html#education"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.2A2 2 0 0 1 6.5 3.2H19v15.4H6.5a2 2 0 0 0-2 2z"/><path d="M4.5 20.6V5.2"/><path d="M8.4 7.6h6.6"/></svg> الدروس الثمانية</a>
+    <a class="btn" href="../quizzes-preview/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M8.4 12.2l2.6 2.6 4.8-5"/></svg> اختبر نفسك — 18 سؤال</a>
+    <a class="btn" href="../videos-preview/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M10.2 8.6l5 3.4-5 3.4z"/></svg> كل حلقات غلطة النهارده — 26</a>
+  </section>
+
+  <p class="foot">للتوعية والتدريب. المرجع هو ملصق المنتج وخطة مكانك المعتمدة.</p>
+  <p class="foot"><a href="../index.html">الرجوع للدليل</a></p>
+</main>
+
+<noscript><p class="foot">الصفحة محتاجة JavaScript عشان توري المواد.</p></noscript>
+
+<script src="app.js"></script>
+</body>
+</html>
