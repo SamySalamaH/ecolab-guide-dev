@@ -80,21 +80,21 @@
       "name": "المواد الكيميائية",
       "short_name": "المواد",
       "description": "الانتقال مباشرة لقاعدة بيانات المواد الكيميائية",
-      "url": "./index.html#chemicals",
+      "url": "./classic/index.html#chemicals",
       "icons": [{ "src": "assets/icons/icon-96.png", "sizes": "96x96" }]
     },
     {
       "name": "المساعد الذكي",
       "short_name": "المساعد",
       "description": "فتح المساعد الذكي مباشرة",
-      "url": "./index.html#ai",
+      "url": "./classic/index.html#ai",
       "icons": [{ "src": "assets/icons/icon-96.png", "sizes": "96x96" }]
     },
     {
       "name": "الطوارئ",
       "short_name": "الطوارئ",
       "description": "الوصول الفوري لصفحة السلامة والطوارئ",
-      "url": "./index.html#safety",
+      "url": "./classic/index.html#safety",
       "icons": [{ "src": "assets/icons/icon-96.png", "sizes": "96x96" }]
     }
   ]

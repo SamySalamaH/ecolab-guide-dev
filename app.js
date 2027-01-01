@@ -63,7 +63,7 @@
     var e = EP[String(ep)];
     var wrap = h('div', 'vid');
     var frame = h('div', 'vid__frame');
-    frame.style.backgroundImage = 'url(../videos-preview/5-posters.jpg)';
+    frame.style.backgroundImage = 'url(videos-preview/5-posters.jpg)';
     frame.style.backgroundSize = '500% 600%';
     frame.style.backgroundPosition = e.p;
     var v = document.createElement('video');
@@ -83,7 +83,7 @@
       if (v.dataset.ready) { v.play(); return; }
       b.disabled = true;
       b.querySelector('.vid__txt').textContent = 'بتحمّل…';
-      fetch('../videos-preview/' + NAMES['ep' + ep])
+      fetch('videos-preview/' + NAMES['ep' + ep])
         .then(function (r) { if (!r.ok) { throw new Error('http ' + r.status); } return r.arrayBuffer(); })
         .then(function (buf) {
           v.src = URL.createObjectURL(new Blob([buf], { type: 'video/mp4' }));
@@ -160,7 +160,7 @@
     }
 
     var more = h('a', 'more', 'كل تفاصيل المادة في الدليل ↗');
-    more.href = '../index.html#chemicals';
+    more.href = 'classic/index.html#chemicals';
     panel.appendChild(more);
 
     panel.hidden = false;

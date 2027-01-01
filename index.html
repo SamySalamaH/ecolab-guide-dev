@@ -1,175 +1,48 @@
 <!DOCTYPE html>
-<!--
-  ============================================================================
-  index.html — دليل الاستيوارد | Personal Stewarding Guide
-  ============================================================================
-  هذا هو "الصدفة" (Shell) الوحيدة للتطبيق بالكامل. لا يحتوي هذا الملف على
-  أي محتوى تطبيقي فعلي (لا مواد كيميائية، لا محتوى تعليمي، لا حوار ذكاء
-  اصطناعي) — كل ذلك يُبنى ديناميكياً بواسطة وحدات JavaScript من داخل
-  حاويات <section class="view"> الفارغة أدناه. هذا يحقق قاعدة "لا تكرار
-  للكود" (DRY) ويجعل كل عرض مسؤولاً عن نفسه بالكامل عبر ملفه في assets/js.
-
-  لا يوجد هنا أي CSS مضمّن (inline) ولا أي JavaScript مضمّن — بالكامل عبر
-  ملفات خارجية مرتبطة، تحقيقاً لقاعدة "no inline CSS/JS" الصارمة للمشروع.
-  ============================================================================
--->
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="دليل مرجعي شخصي للاستيوارد، غير تابع لأي فندق أو شركة — مواد كيميائية، سلامة غذاء، تعليم HACCP، ومساعد ذكي، يعمل بالكامل بدون إنترنت.">
-  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
-  <meta name="color-scheme" content="dark light">
-  <title>دليل الاستيوارد — دليل شخصي</title>
-
-  <!-- ==========================================================================
-       PWA: الأيقونات والبيان (Manifest)
-       ========================================================================== -->
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
-  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="دليل الاستيوارد">
-
-  <!-- ==========================================================================
-       تحميل الخطوط: preconnect + preload لتفادي حجب العرض (render-blocking)
-       الناتج عن @import داخل CSS — أداء أفضل ودرجة Lighthouse أعلى.
-       ========================================================================== -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    rel="preload"
-    as="style"
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap"
-  >
-  <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap"
-  >
-
-  <!-- ==========================================================================
-       طبقات التصميم — بالترتيب: توكنز → أساسي → مكوّنات → تخطيطات الصفحات
-       ========================================================================== -->
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/views.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0d11" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="شاشة سريعة: اختار المكان أو المشكلة، وشوف المادة وسطر استخدامها والجرعة والتحذير من دليل الاستيوارد.">
+<title>إيه اللي قدامك؟ — دليل الاستيوارد</title>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
-  <!-- رابط تخطي المحتوى — أول عنصر يصل له مستخدم لوحة المفاتيح -->
-  <a href="#main-content" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
-
-  <!-- ==========================================================================
-       شاشة البداية (Splash Screen) — تُخفى تلقائياً بعد تهيئة app.js
-       ========================================================================== -->
-  <div class="splash-screen" id="splashScreen" aria-hidden="true">
-    <div class="splash-screen__logo">STEWARD GUIDE</div>
-    <div class="splash-screen__spinner"></div>
+<header class="top">
+  <span class="brand__mark" aria-hidden="true">STW</span>
+  <div>
+    <div class="brand__t">دليل الاستيوارد</div>
+    <div class="brand__s">شاشة سريعة</div>
   </div>
+  <a class="top__link" href="classic/index.html">الدليل الكامل ↗</a>
+</header>
 
-  <!-- مؤشر وضع عدم الاتصال — يظهر/يختفي تلقائياً حسب حالة الشبكة -->
-  <div class="offline-banner" id="offlineBanner" role="status">
-    <span aria-hidden="true">📡</span> أنت الآن بدون اتصال — التطبيق يعمل بكامل بياناته المحفوظة محلياً
-  </div>
+<main>
+  <h1>إيه اللي قدامك؟</h1>
+  <p class="lead">اختار المكان أو المشكلة، وهيطلعلك المادة، وسطر استخدامها، والجرعة، والتحذير.</p>
 
-  <!-- ==========================================================================
-       الرأس اللاصق (Sticky Header)
-       ========================================================================== -->
-  <header class="site-header">
-    <div class="site-header__row">
-      <span class="site-header__logo" aria-hidden="true">STW</span>
-      <div>
-        <div class="site-header__title">دليل الاستيوارد</div>
-        <div class="site-header__subtitle">Personal Stewarding Guide</div>
-      </div>
-    </div>
-  </header>
+  <div class="grid" id="grid" role="group" aria-label="اختار المكان أو المشكلة"></div>
 
-  <!-- ==========================================================================
-       المحتوى الرئيسي — ستة عروض، كل واحد فارغ ويُملأ ديناميكياً من ملفه
-       المخصص في assets/js/. السمة hidden تُدار بالكامل من router.js.
-       ========================================================================== -->
-  <main id="main-content">
+  <section class="panel" id="panel" hidden aria-live="polite" aria-label="نتيجة الاختيار"></section>
 
-    <section class="view" data-view="dashboard" hidden></section>
+  <section class="next">
+    <h2>بعد ما تعرف المادة</h2>
+    <a class="btn" href="classic/index.html#education"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5.1 8.3 4.6 4.4 4.6v12.2c3.9 0 6 .5 7.6 2 1.6-1.5 3.7-2 7.6-2V4.6c-3.9 0-6 .5-7.6 2z"/><path d="M12 6.6v12.2"/></svg> الدروس الثمانية</a>
+    <a class="btn" href="quizzes-preview/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M8.4 12.2l2.6 2.6 4.8-5"/></svg> اختبر نفسك — 18 سؤال</a>
+    <a class="btn" href="videos-preview/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M10.2 8.6l5 3.4-5 3.4z"/></svg> كل حلقات غلطة النهارده — 26</a>
+  </section>
 
-    <section class="view" data-view="chemicals" hidden></section>
+  <p class="foot">للتوعية والتدريب. المرجع هو ملصق المنتج وخطة مكانك المعتمدة.</p>
+  <p class="foot"><a href="classic/index.html">الدليل الكامل (الصفحة القديمة)</a></p>
+</main>
 
-    <section class="view" data-view="education" hidden>
-      <div class="view-header">
-        <div class="view-header__eyebrow">التعليم</div>
-        <h1 class="view-header__title">أكاديمية سلامة الغذاء</h1>
-      </div>
-    </section>
+<noscript><p class="foot">الصفحة محتاجة JavaScript عشان توري المواد.</p></noscript>
 
-    <section class="view" data-view="safety" hidden>
-      <div class="view-header">
-        <div class="view-header__eyebrow">السلامة</div>
-        <h1 class="view-header__title">السلامة والطوارئ</h1>
-      </div>
-    </section>
-
-    <section class="view" data-view="ai" hidden></section>
-
-    <section class="view" data-view="settings" hidden>
-      <div class="view-header">
-        <div class="view-header__eyebrow">الإعدادات</div>
-        <h1 class="view-header__title">تفضيلات التطبيق</h1>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ==========================================================================
-       شريط التنقل السفلي — ستة عناصر تطابق العروض الستة أعلاه بالضبط
-       ========================================================================== -->
-  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
-    <button class="bottom-nav__item" type="button" data-nav-target="dashboard" aria-current="page">
-      <span class="bottom-nav__indicator" aria-hidden="true"></span>
-      <span class="bottom-nav__icon" aria-hidden="true">🏠</span>
-      <span>الرئيسية</span>
-    </button>
-    <button class="bottom-nav__item" type="button" data-nav-target="chemicals" aria-current="false">
-      <span class="bottom-nav__indicator" aria-hidden="true"></span>
-      <span class="bottom-nav__icon" aria-hidden="true">🧪</span>
-      <span>المواد</span>
-    </button>
-    <button class="bottom-nav__item" type="button" data-nav-target="education" aria-current="false">
-      <span class="bottom-nav__indicator" aria-hidden="true"></span>
-      <span class="bottom-nav__icon" aria-hidden="true">📚</span>
-      <span>التعليم</span>
-    </button>
-    <button class="bottom-nav__item" type="button" data-nav-target="safety" aria-current="false">
-      <span class="bottom-nav__indicator" aria-hidden="true"></span>
-      <span class="bottom-nav__icon" aria-hidden="true">🚨</span>
-      <span>السلامة</span>
-    </button>
-    <button class="bottom-nav__item" type="button" data-nav-target="ai" aria-current="false">
-      <span class="bottom-nav__indicator" aria-hidden="true"></span>
-      <span class="bottom-nav__icon" aria-hidden="true">🤖</span>
-      <span>المساعد</span>
-    </button>
-    <a class="bottom-nav__item" href="videos-preview/" aria-current="false" style="text-decoration:none">
-      <span class="bottom-nav__indicator" aria-hidden="true"></span>
-      <span class="bottom-nav__icon" aria-hidden="true">🎬</span>
-      <span>فيديوهات</span>
-    </a>
-    <button class="bottom-nav__item" type="button" data-nav-target="settings" aria-current="false">
-      <span class="bottom-nav__indicator" aria-hidden="true"></span>
-      <span class="bottom-nav__icon" aria-hidden="true">⚙️</span>
-      <span>الإعدادات</span>
-    </button>
-  </nav>
-
-  <!-- منطقة التوست — تُملأ ديناميكياً من showToast في utils.js -->
-  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
-
-  <!-- ==========================================================================
-       نقطة الدخول الوحيدة للجافاسكريبت — كل شيء آخر يُحمَّل عبر import
-       ========================================================================== -->
-  <script type="module" src="assets/js/app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
