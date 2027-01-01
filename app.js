@@ -221,3 +221,19 @@
   window.addEventListener('hashchange', fromHash);
   fromHash();
 })();
+
+
+/* Keep legacy full-guide links working from the surface-first home. */
+(function () {
+  var LEGACY_VIEWS = ['dashboard', 'chemicals', 'education', 'safety', 'ai', 'settings'];
+
+  function routeLegacyView() {
+    var hash = (location.hash || '').replace(/^#/, '');
+    var view = hash.split('?')[0];
+    if (LEGACY_VIEWS.indexOf(view) === -1) { return; }
+    location.replace('classic/index.html#' + hash);
+  }
+
+  window.addEventListener('hashchange', routeLegacyView);
+  routeLegacyView();
+})();
